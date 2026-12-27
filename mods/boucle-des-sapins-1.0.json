@@ -1,0 +1,15 @@
+{
+	"format": 1,
+	"id": "boucle-des-sapins",
+	"nom": "Boucle des Sapins",
+	"auteur": "Open Tarmac",
+	"version": "1.0",
+	"type": "carte",
+	"description": "Une petite boucle de moyenne montagne, entre bois et prairies : 6 km, à ouvrir et à modifier pour apprendre à faire sa carte.",
+	"site": "",
+	"fichier": "boucle-des-sapins-1.0.zip",
+	"octets": 144115,
+	"sha256": "fa1685cb401905066aeb014d2197dca1f8ef789daa0490c8cfe9d9ac75fd1044",
+	"date": "2026-12-27",
+	"vignette": "boucle-des-sapins-1.0.jpg"
+}

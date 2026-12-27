@@ -1,0 +1,144 @@
+OPEN TARMAC, FABRIQUER UN MOD
+=============================
+
+Un mod est un dossier : des fichiers texte, des images et des modèles 3D. Jamais de programme.
+Il se range dans « Documents/Open Tarmac/Mods » (dans le jeu : Mods, Ouvrir le dossier des mods).
+
+1. Dans le jeu : Mods, Créer. Choisis une moto, une carte, un look ou une tenue, et donne un nom.
+   Le jeu fabrique un dossier qui marche déjà. Tu n’as plus qu’à le modifier.
+2. Change les fichiers, puis Mods, « Relire le dossier ». S’il y a un problème, le jeu le dit en une phrase.
+3. Quand il te plaît : Mods, ton mod, « Préparer pour publier ». Le zip est dans « Open Tarmac/A publier ».
+4. Tes amis glissent le zip sur la fenêtre du jeu, et c’est installé.
+
+Ajoute « apercu.jpg » (1920 x 1080) au dossier : c’est l’image du menu et du catalogue.
+Pour une carte, roule dessus, mets en pause au bel endroit et choisis « En faire l’image de la carte ».
+
+
+UNE CARTE (carte.json)
+======================
+
+Tu donnes le tracé, le jeu fait tout le reste : la route, le relief, les forêts, l’herbe, les fossés,
+les glissières, les balises, le GPS, le sol sous les roues, la circulation et les courses.
+
+LE TRACÉ, au choix
+ Une vraie balade : pose un fichier .gpx dans le dossier et écris
+   "trace": { "fichier": "ma-balade.gpx" }
+ Ou des points, en mètres : [vers l’est, vers le nord], ou [est, nord, altitude], ou [est, nord, altitude, largeur]
+   "trace": { "boucle": true, "points": [ [0,0], [200,40], [380,160], ... ] }
+ Avec des points en degrés, [longitude, latitude, altitude], ajoute "coordonnees": "gps".
+ "boucle": true referme la route. Sinon, elle a un demi-tour à chaque bout et se roule sans fin.
+ "lissage": 0 à 40, en mètres. À monter si un .gpx tremble.
+ De 250 mètres à 25 kilomètres.
+
+LA ROUTE
+ "genre": "route" ou "piste" (un circuit : vibreurs, graviers, pneus, chrono au tour, pas de voitures)
+ "largeur": 5,2 à 8,4 mètres pour une route, 8 à 18 pour un circuit (le point remplace la virgule : 6.2)
+ "circulation": true ou false
+ "glissieres": "auto" (là où il y a du vide), "partout" ou "jamais"
+ "balises": true ou false
+ "lieux": [ ["Le hameau", 0], ["Le col", 3200] ]      nom, puis mètres depuis le départ (16 au plus)
+
+LE PAYSAGE
+ "paysage": "vosges", "campagne", "midi", "lande" ou "alpes"
+ "foret", "resineux": 0 à 100. "arbres", "rochers": 0 à 200. "herbe": 0 à 150.
+ "relief": {
+   "hauteur": 130      mètres entre les creux et les bosses
+   "etendue": 1000     taille d’une colline, en mètres
+   "horizon": 380      hauteur des montagnes au loin
+   "altitude": 640     si le tracé ne la donne pas
+   "graine": 3         change le hasard
+   "eau": 612          altitude d’un lac ou de la mer
+   "image": { "fichier": "relief.png", "largeur": 6000, "bas": 200, "haut": 900, "centre": [0,0] }
+ }                     une image grise, noir en bas et blanc en haut (16 bits conseillé), pour un vrai terrain
+ "clairieres": [ { "m": 95, "cote": 0, "rayon": 120 } ]      pas de forêt ici
+
+LES OBJETS
+ "objets": [ { "modele": "@maison1", "m": 60, "cote": 14, "cap": 90 } ]
+   "m" et "cote" : mètres depuis le départ, puis mètres à droite de la route (à gauche si c’est négatif)
+   ou "est" et "nord" : mètres depuis le point [0,0]
+   "cap" : tourne l’objet, en degrés. "echelle" : 1 par défaut. "hauteur" : le monte ou l’enfonce.
+   "solide": false pour passer au travers.
+ Du jeu : @maison1 à @maison5, @ferme, @grange, @garage, @auberge, @cottage, @hutte, @abri,
+   @muret1 à @muret4, @mouton1 à @mouton6, @tribune1 à @tribune3, @pneus1 à @pneus3,
+   @poste, @pylone, @panneau1 à @panneau18, @neige, @chevron
+ À toi : "modele": "chateau.glb", ou "village.glb#Eglise" pour un seul objet du fichier.
+
+
+UNE MOTO (moto.json et modele.glb)
+==================================
+
+Ouvre modele.glb dans Blender : c’est une moto entière qui marche, avec ses repères.
+Remplace les pièces par les tiennes et réexporte en glTF binaire (.glb).
+
+ Un objet par pièce, avec ces noms :
+   Corps        tout ce qui ne bouge pas
+   Nez          le carénage avant
+   Barre        le guidon et la fourche, ce qui tourne
+   Bras         le bras oscillant
+   Verre        la bulle
+   RetroG, RetroD, LevG, LevD, Pot, Bequille
+   RoueAV, RoueAR        les pneus et les disques
+   JanteAV, JanteAR      les jantes, que l’on peut changer au garage
+ En mètres, la moto regarde vers +X, le sol est à Z = 0. Ne déplace pas les axes des roues sans changer AV et AR.
+ 200 Mo et 1,2 million de triangles au plus.
+
+ LES MATIÈRES
+ Un nom du jeu rend la pièce réglable au garage : couleur, finition, usure, autocollants.
+   M_Peint1, M_Peint2, M_Peint3 (les peintures), M_Jante, M_Pneu, M_Etrier, M_Disque, M_Cadre, M_Bras,
+   M_Fourche, M_Moteur, M_Carter, M_Echap, M_Silenc, M_Carbone, M_Alu, M_Acier, M_Plast, M_Selle, M_Guidon,
+   M_Poignee, M_Levier, M_Verre, M_Retro, M_Optique, M_Jour, M_Feu, M_Cligno
+   (toutes celles du modèle livré marchent)
+ Un autre nom garde les réglages de Blender : couleur, métal, rugosité, relief, vernis, transparence, lumière.
+
+ moto.json
+   "base": la moto du jeu dont on part (dusanti, baywerk, karasu, suzaku, kettner, savane, kage, halden)
+   "poids", "ch", "cyl", "genre": ce que le menu affiche
+   "AV": [47.6, 0, 30], "AR": [-96.5, 0, 32.5], "rAV": 30, "rAR": 32.5      axes et rayons des roues, en cm
+   "oeil", "buste", "jambes": [x, y, z] en cm, pour asseoir le pilote
+   "physique": "masse", "empattement", "cg_long", "cg_haut", "regime_max", "couple" (16 valeurs),
+      "rapports" (3 à 6), "transmission", "frein_avant", "frein_arriere", "air", "vivacite", "angle"
+   "son": "banque" (une moto du jeu), "hurle", "petarades", "souffle", "compresseur"
+
+
+UN LOOK, UNE TENUE
+==================
+
+Fais-les au garage, puis Mods, Créer, Look ou Tenue : ta moto ou ton pilote du moment devient un mod,
+avec ses images.
+
+
+UNE PISTE ASSETTO CORSA
+=======================
+
+Tu as une piste faite par la communauté pour Assetto Corsa ? Mods, Pistes Assetto Corsa, ou glisse son dossier
+(ou son zip) sur la fenêtre du jeu. Le jeu lit la route, le décor, les bordures, les murs et chaque tracé.
+ Tu peux garder les arbres et le bitume de la piste, ou mettre les nôtres (page du mod).
+ Les pistes officielles, les voitures et les fichiers protégés sont refusés.
+ Une piste importée reste sur ton PC : seul son auteur a le droit de la publier.
+
+
+UN FILTRE D’IMAGE
+=================
+
+Réglages, Image, Filtre d’image (ou depuis la pause, en pleine route). Tu règles, tu enregistres.
+ Le jeu lit aussi, glissés sur la fenêtre ou posés dans Open Tarmac/Filtres :
+   .cube   une table de couleurs (Resolve, Lightroom, Photoshop...)
+   .png    une bande de couleurs, 256 x 16 ou 1024 x 32
+   .ini    un PP filter d’Assetto Corsa (il est dans assettocorsa/system/cfg/ppfilters)
+ Un .ini donne la même intention, pas exactement la même image : les deux jeux ne calculent pas la lumière pareil.
+ Les scripts .lua (Pure, Sol) ne sont pas lus.
+ Pour en faire un mod : Mods, Créer, Mon filtre d’image.
+
+
+LE CATALOGUE EN LIGNE
+=====================
+
+Le jeu lit un fichier .json à une adresse https que chacun peut régler (Mods, Catalogue).
+N’importe quelle page qui sait héberger des fichiers convient. Le modèle :
+   { "mods": [ ... les lignes que « Préparer pour publier » écrit à côté de chaque zip ... ] }
+Le jeu vérifie l’empreinte de chaque zip avant de l’installer.
+
+
+RESTER CORRECT
+==============
+Ne publie que ce que tu as fait ou ce que tu as le droit de partager. Pas de vraie marque sans accord.
