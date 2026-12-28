@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "id": "motovlog-gopro",
+ "nom": "MotoVlog / GoPro HUD",
+ "auteur": "Communaute",
+ "version": "1.0",
+ "type": "script",
+ "description": "Overlay camera embarquee style GoPro / Insta360 pour tes clips et balades : 3 styles (GoPro Quik, Minimaliste, Insta360 Pro), bips GoPro REC, G-metre, angle de penche visuel, barres gaz/frein, marqueurs Highlight et mode Grand Angle SuperView.",
+ "site": "",
+ "fichier": "motovlog-gopro-1.0.zip",
+ "octets": 91247,
+ "sha256": "4408a9118e83b82f85ff94d0680d15b52ccf5903582c4def4a4fbdc1767d2eea",
+ "date": "2026-12-28",
+ "propose_par": "Rknat28",
+ "vignette": "motovlog-gopro-1.0.jpg"
+}
