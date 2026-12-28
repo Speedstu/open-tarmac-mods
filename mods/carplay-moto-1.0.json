@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "id": "carplay-moto",
+ "nom": "CarPlay Moto",
+ "auteur": "Communaute",
+ "version": "1.0",
+ "type": "script",
+ "description": "Ajoute un telephone CarPlay au guidon : lecteur musique style Spotify (.wav personnalisables), GPS trajet avec trafic proche et telemetrie moto. Theme jour/nuit automatique et mode complet ou mini-barre.",
+ "site": "",
+ "fichier": "carplay-moto-1.0.zip",
+ "octets": 1676557,
+ "sha256": "20f0c4cfa8588cbd40a9ff07d5aeab1157e69329e8d8da38ee16375008448e56",
+ "date": "2026-12-28",
+ "propose_par": "Rknat28",
+ "vignette": "carplay-moto-1.0.jpg"
+}
