@@ -15,21 +15,6 @@
    "sha256": "fa1685cb401905066aeb014d2197dca1f8ef789daa0490c8cfe9d9ac75fd1044",
    "date": "2026-12-27",
    "vignette": "mods/boucle-des-sapins-1.0.jpg"
-  },
-  {
-   "format": 1,
-   "id": "radar",
-   "nom": "Radar",
-   "auteur": "Open Tarmac",
-   "version": "1.0",
-   "type": "script",
-   "description": "Un petit radar des voitures et des motos autour de toi.",
-   "site": "",
-   "fichier": "mods/radar-1.0.zip",
-   "octets": 1256,
-   "sha256": "990ad3a8c3a8318747ed1f3dd767d3c4c6873b89b3d5afc659478f000115e233",
-   "date": "2026-12-28",
-   "propose_par": "Speedstu"
   }
  ]
 }
