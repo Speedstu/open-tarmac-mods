@@ -47,6 +47,22 @@
    "date": "2026-12-28",
    "propose_par": "Rknat28",
    "vignette": "mods/motovlog-gopro-1.0.jpg"
+  },
+  {
+   "format": 1,
+   "id": "tung-tung-sahur",
+   "nom": "Tung Tung Tung Sahur",
+   "auteur": "Rknat",
+   "version": "1.0",
+   "type": "moto",
+   "description": "La moto Tung Tung Tung Sahur allonge sur le dos, avec modele 3D .glb + son moteur vocal qui monte dans les tours et klaxon [H] !",
+   "site": "",
+   "fichier": "mods/tung-tung-sahur-1.0.zip",
+   "octets": 5603016,
+   "sha256": "21bd77af7c8d1445ba454909fcd30b1a7b5c62765d9bbeb31948451280778c84",
+   "date": "2026-12-28",
+   "propose_par": "Rknat28",
+   "vignette": "mods/tung-tung-sahur-1.0.jpg"
   }
  ]
 }
