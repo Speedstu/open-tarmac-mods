@@ -1,0 +1,171 @@
+OPEN TARMAC, LE LUA DU JEU
+==========================
+
+Un script est un petit fichier texte, script.lua, que le jeu exécute pendant que tu roules : un compteur,
+un défi, un son, une météo, une moto plus folle... Pas besoin de savoir programmer pour commencer.
+
+
+1. TON PREMIER SCRIPT, EN DEUX MINUTES
+--------------------------------------
+ 1. Dans le jeu : Mods, Créer, Un script. Donne un nom. Le script marche déjà.
+ 2. Mods, ton script, « Ouvrir son dossier ». Ouvre script.lua avec un éditeur de texte.
+ 3. Va rouler, change le fichier, enregistre : le jeu le relit tout seul, en une seconde.
+ 4. Une erreur ? Le jeu l’affiche, avec le numéro de la ligne. Tout est aussi dans journal-mods.txt,
+    dans le dossier Open Tarmac.
+
+ Plus rapide encore : pose un fichier .lua dans le dossier Mods, le jeu en fait un mod tout seul.
+ Pour apprendre par l’exemple : Mods, Créer, « Exemples prêts à essayer ». Installe-en un et change-le.
+
+
+2. COMMENT ÇA MARCHE
+--------------------
+ Tu écris des fonctions, le jeu les appelle au bon moment. Écris seulement celles dont tu as besoin.
+
+   on_start()                  le script démarre
+   on_update(dt)               à chaque image ; dt = secondes depuis la précédente
+   on_draw()                   à chaque image, pour dessiner
+   on_key(nom)                 une touche vient d’être enfoncée
+   on_gear(rapport)            changement de rapport
+   on_crash(kmh)               chute
+   on_wheelie(metres, secondes)   la roue avant vient de se reposer
+   on_lap(numero, temps)       un tour de circuit est fini
+   on_finish(place, temps)     la course est finie
+   on_stop()                   le script s’arrête
+
+ Le plus petit script utile :
+
+   function on_draw()
+     hud.text(math.floor(bike.speed) .. " km/h", 60, 60, 60, "white")
+   end
+
+
+3. TOUT CE QUE TU PEUX LIRE
+---------------------------
+ bike.speed            km/h
+ bike.rpm, bike.redline           tours par minute, et la zone rouge
+ bike.gear, bike.gears            rapport, nombre de rapports
+ bike.lean             angle, en degrés (négatif à gauche, positif à droite)
+ bike.pitch            cabrage, en degrés
+ bike.throttle, bike.brake, bike.rear_brake       de 0 à 1
+ bike.steer            de -1 à 1
+ bike.accel            accélération, en g
+ bike.x, bike.y, bike.z, bike.heading             position en mètres, cap
+ bike.distance         mètres depuis le début de la route
+ bike.side             mètres depuis le milieu de la route (positif à droite)
+ bike.odometer         kilomètres de cette moto
+ bike.wheelie          true quand la roue avant est en l’air
+ bike.wheelie_distance            mètres du wheelie en cours
+ bike.on_road, bike.crashed, bike.on_foot, bike.modified      true ou false
+ bike.name, bike.id
+
+ world.map, world.length, world.time              route, longueur en mètres, secondes depuis le départ
+ world.hour, world.night                          heure (0 à 24), nuit (0 à 1)
+ world.rain, world.wet, world.fog, world.clouds
+ world.vehicles(portee)     les voitures à moins de « portee » mètres : { ahead, side, speed, length }
+ world.rivals()             les autres pilotes : { ahead, side, speed, lean, bike }
+
+ game.lang ("fr" ou "en"), game.mode ("ride", "race" ou "time"), game.multiplayer, game.version, game.time
+ mod.id, mod.name, mod.version
+ mod.read("niveaux.txt")    le texte d’un fichier de ton mod
+
+
+4. DESSINER
+-----------
+ L’écran fait hud.width sur hud.height. (0, 0) est en haut à gauche. Tout se dessine dans on_draw().
+
+   hud.text(texte, x, y, taille, couleur, alignement, police)
+        alignement : "left", "center", "right"      police : "normal", "bold", "title"
+   hud.rect(x, y, largeur, hauteur, couleur)
+   hud.line(x1, y1, x2, y2, epaisseur, couleur)
+   hud.circle(x, y, rayon, couleur, epaisseur)      sans épaisseur : plein
+   hud.image("logo.png", x, y, largeur, hauteur, opacite)      png, jpg ou bmp, 2048 pixels au plus
+   hud.message("texte")       le bandeau du jeu, quelques secondes
+   hud.hide_game(true)        cache le compteur et les infos du jeu, pour mettre les tiens
+
+ Les couleurs : "white", "black", "red", "green", "blue", "yellow", "orange", "grey", "cream",
+ ou "#RRGGBB", ou "#RRGGBBAA" (AA = opacité, de 00 à FF).
+
+
+5. LES SONS
+-----------
+   local id = sound.play("klaxon.wav", volume, hauteur, en_boucle)      un fichier .wav de ton mod
+   sound.set(id, volume, hauteur)
+   sound.stop(id)
+   sound.beep(frequence, duree, volume)      sans fichier
+
+ Pour changer le bruit du moteur, il n’y a pas de script à écrire : Mods, Créer, Un son de moteur (chapitre 9).
+
+
+6. LA MOTO, LA CAMÉRA, LE TEMPS
+-------------------------------
+   bike.set{ power = 1.5, grip = 1.2 }
+        power 0.1 à 5, grip 0.2 à 3, brakes 0.2 à 3, weight 0.4 à 2, drag 0.2 à 3 ; 1 = d’origine
+   bike.reset()                          tout remettre d’origine
+   bike.place(metres, cote, kmh)         repartir ailleurs sur la route (en balade)
+   camera.fov(10)                        ouvre le champ de vision de 10 degrés
+   world.weather("rain")
+        "route", "clear", "scattered", "overcast", "mist", "fog", "drizzle", "rain", "storm",
+        "after_rain", "dusk", "night"
+   world.weather{ hour = 21.5, clouds = 40, fog = 10, rain = 0, wet = 60, puddles = 30, wind = 20, lightning = 0 }
+
+ À savoir :
+ - Avec une moto modifiée, les records du jeu ne sont pas enregistrés.
+ - En multijoueur, la moto, la météo et bike.place ne changent rien : ces fonctions rendent false.
+ - Quand tu quittes, ta météo et ta moto redeviennent comme avant.
+
+
+7. LES TOUCHES
+--------------
+   function on_key(nom) ... end          une fois, quand la touche s’enfonce
+   key.down("K")                         true tant qu’elle est enfoncée
+   key.pressed("K")                      true pendant une seule image
+
+ Les noms : les lettres "A" à "Z", "0" à "9", "F1" à "F12", "SpaceBar", "Enter", "NumPadZero" à "NumPadNine"...
+ Manette (key.down et key.pressed) : "PadA", "PadB", "PadX", "PadY", "PadUp", "PadDown", "PadLeft", "PadRight",
+ "PadL1", "PadR1", "PadL3", "PadR3".
+ Pour connaître le nom d’une touche :   function on_key(nom) log(nom) end   puis regarde journal-mods.txt.
+ Le jeu garde ses propres touches : choisis-en une libre, comme B, J, K, L, N, O, T, U ou Y.
+
+
+8. GARDER, DÉCOUPER, PUBLIER
+----------------------------
+   save.set("record", 120)          un nombre, un texte, true ou false. Gardé d’une partie à l’autre.
+   save.get("record", 0)            0 = la valeur si rien n’est encore gardé
+   log("vitesse", bike.speed)       écrit dans journal-mods.txt (print fait pareil)
+   local outils = require("outils")      lit outils.lua, dans ton mod
+
+ Un script peut aussi accompagner une moto ou une carte : pose script.lua dans le dossier de ce mod,
+ il ne tourne qu’avec elle.
+ Pour le donner : Mods, ton mod, « Préparer pour publier ». Le zip est prêt dans « Open Tarmac/A publier ».
+ Tes amis glissent le zip sur la fenêtre du jeu, ou le posent dans leur dossier Mods.
+
+
+9. UN SON DE MOTEUR
+-------------------
+ Mods, Créer, Un son de moteur : le mod marche déjà, avec un son de quatre cylindres crossplane.
+ Dans la page du mod, « Pour la moto » choisit la moto. Pour mettre ton propre son, écris dans son.json :
+
+   { "moto": "suzaku",
+     "boucles": [
+       { "fichier": "ralenti.wav", "regime": 1400,  "gaz": false },
+       { "fichier": "bas.wav",     "regime": 4000,  "gaz": true  },
+       { "fichier": "haut.wav",    "regime": 11000, "gaz": true  } ],
+     "petarades": 1.0 }
+
+ Chaque .wav est un moteur à régime constant, qui boucle sans claquer. Donne son régime exact. De trois à dix
+ suffisent, « gaz » dit si la poignée est ouverte. Le jeu passe de l’un à l’autre et change la hauteur.
+ "moto": "toutes", ou dusanti, baywerk, karasu, suzaku, kettner, savane, kage, halden, ou mod_ suivi de l’id d’une
+ moto en mod. À régler aussi : "hurle", "souffle", "compresseur", "empreinte", "regime_max".
+ N’utilise que des sons que tu as le droit d’utiliser : les tiens, ou libres de droits.
+
+
+10. CE QU’UN SCRIPT NE PEUT PAS FAIRE
+-------------------------------------
+ Un script est enfermé dans le jeu : pas de fichiers de ton ordinateur, pas d’internet, pas de programmes.
+ C’est voulu, pour que tu puisses installer les mods des autres sans risque.
+ Il a aussi une limite de temps et de mémoire (32 Mo). S’il va trop loin, le jeu l’arrête et te le dit.
+ Conseils : ne relis pas un fichier à chaque image, et n’appelle world.vehicles que quelques fois par seconde.
+
+ Les scripts sont en Lua 5.4. Les bases du langage : https://www.lua.org/pil/
+ Un texte avec un nombre : string.format("%d km/h", bike.speed) arrondit, "%.1f" garde un chiffre après la virgule.
+ Il y a math, string, table, utf8 et coroutine. Il n’y a pas io, os, debug ni load.

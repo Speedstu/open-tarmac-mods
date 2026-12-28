@@ -1,67 +1,18 @@
 OPEN TARMAC, MAKING A MOD
 =========================
 
-A mod is a folder: text files, pictures and 3D models. Never a program.
+A mod is a folder: text files, pictures, sounds and 3D models, and Lua scripts if you like.
 It lives in "Documents/Open Tarmac/Mods" (in the game: Mods, Open the mods folder).
 
-1. In the game: Mods, Create. Pick a bike, a map, a look or an outfit, and give it a name.
+1. In the game: Mods, Create. Pick a bike, a look, an outfit, a script or a sound, and give it a name.
    The game makes a folder that already works. All you have to do is change it.
 2. Change the files, then Mods, "Read the folder again". If something is wrong, the game says so in one sentence.
-3. When you like it: Mods, your mod, "Get it ready to publish". The zip is in "Open Tarmac/A publier".
+3. When you like it: Mods, your mod, "Submit to the catalogue". The game makes the zip and opens the page to drop it on
+   (it takes a free GitHub account). Once accepted, it is in everyone's catalogue.
+   "Prepare for publishing" only makes the zip, in "Open Tarmac/A publier".
 4. Your friends drop the zip onto the game window, and it is installed.
 
 Add "apercu.jpg" (1920 x 1080) to the folder: it is the picture shown in the menu and in the catalogue.
-For a map, ride it, pause at the right spot and choose "Use this view as the map’s picture".
-
-
-A MAP (carte.json)
-==================
-
-You give the route, the game does the rest: road, hills, forests, grass, ditches, guard rails, marker posts,
-sat nav, the ground under the wheels, traffic and races.
-
-THE ROUTE ("trace"), one of these
- A real ride: put a .gpx file in the folder and write
-   "trace": { "fichier": "my-ride.gpx" }
- Or points, in metres: [east, north], or [east, north, altitude], or [east, north, altitude, width]
-   "trace": { "boucle": true, "points": [ [0,0], [200,40], [380,160], ... ] }
- With points in degrees, [longitude, latitude, altitude], add "coordonnees": "gps".
- "boucle": true closes the loop. Otherwise the road has a turnaround at each end and never stops.
- "lissage": 0 to 40, in metres. Raise it if a .gpx is shaky.
- From 250 metres to 25 kilometres.
-
-THE ROAD
- "genre": "route" (road) or "piste" (race track: kerbs, gravel traps, tyre walls, lap times, no cars)
- "largeur": width, 5.2 to 8.4 metres for a road, 8 to 18 for a track
- "circulation": traffic, true or false
- "glissieres": guard rails, "auto" (where there is a drop), "partout" (everywhere) or "jamais" (never)
- "balises": marker posts, true or false
- "lieux": places, [ ["The hamlet", 0], ["The pass", 3200] ]      name, then metres from the start (16 at most)
-
-THE LANDSCAPE
- "paysage": "vosges" (wooded hills), "campagne" (farmland), "midi" (dry south), "lande" (moor) or "alpes" (mountains)
- "foret" (forest), "resineux" (share of conifers): 0 to 100. "arbres" (trees), "rochers" (rocks): 0 to 200. "herbe" (grass): 0 to 150.
- "relief": {
-   "hauteur": 130      metres between the dips and the tops
-   "etendue": 1000     size of one hill, in metres
-   "horizon": 380      height of the mountains far away
-   "altitude": 640     when the route does not give it
-   "graine": 3         changes the random shape
-   "eau": 612          altitude of a lake or of the sea
-   "image": { "fichier": "relief.png", "largeur": 6000, "bas": 200, "haut": 900, "centre": [0,0] }
- }                     a grey picture, black is low and white is high (16 bit is best), for a real place
- "clairieres": [ { "m": 95, "cote": 0, "rayon": 120 } ]      no forest here
-
-THE OBJECTS
- "objets": [ { "modele": "@maison1", "m": 60, "cote": 14, "cap": 90 } ]
-   "m" and "cote": metres from the start, then metres to the right of the road (negative for the left)
-   or "est" and "nord": metres from the point [0,0]
-   "cap": turns the object, in degrees. "echelle": scale, 1 by default. "hauteur": lifts or sinks it.
-   "solide": false to ride through it.
- From the game: @maison1 to @maison5 (houses), @ferme (farm), @grange (barn), @garage, @auberge (inn), @cottage, @hutte (hut),
-   @abri (shelter), @muret1 to @muret4 (stone walls), @mouton1 to @mouton6 (sheep), @tribune1 to @tribune3 (stands),
-   @pneus1 to @pneus3 (tyres), @poste (marshal post), @pylone, @panneau1 to @panneau18 (boards), @neige (snow pole), @chevron
- Yours: "modele": "castle.glb", or "village.glb#Church" for one object of the file.
 
 
 A BIKE (moto.json and modele.glb)
@@ -107,14 +58,22 @@ Make them in the garage, then Mods, Create, Look or Outfit: your current bike or
 pictures included.
 
 
-AN ASSETTO CORSA TRACK
-======================
+CUSTOM MAPS
+===========
 
-Got a community-made track for Assetto Corsa? Mods, Assetto Corsa tracks, or drop its folder (or its zip)
-onto the game window. The game reads the road, the scenery, the kerbs, the walls and every layout.
- You can keep the track’s own trees and tarmac, or use ours (on the mod’s page).
- Official tracks, cars and protected files are refused.
- An imported track stays on your PC: only its author may publish it.
+The game reads community tracks in .kn5 format: drop the zip onto the window, that is all.
+The full tutorial is on Discord: https://discord.gg/DC2KnaKY2
+
+
+A LUA SCRIPT, AN ENGINE SOUND
+=============================
+
+Mods, Create, A script: a script.lua file to open with a text editor. It draws on the screen, plays sounds, counts your
+wheelies, changes the weather or the bike's settings. The game reads it again as soon as you save it.
+Mods, Create, An engine sound: your .wav files, rev by rev, on the bike you want.
+Everything is explained in TUTO-LUA.txt (Mods, Create, "Learn the game's Lua"), and eight examples install with one click
+(Mods, Create, "Ready-to-try examples").
+Lua is the only language for mods. A script stays locked inside the game: no access to your files, no internet.
 
 
 AN IMAGE FILTER
@@ -124,7 +83,7 @@ Settings, Image, Image filter (or from the pause menu, out on the road). Adjust 
  The game also reads these, dropped onto the window or placed in Open Tarmac/Filtres:
    .cube   a colour table (Resolve, Lightroom, Photoshop...)
    .png    a colour strip, 256 x 16 or 1024 x 32
-   .ini    an Assetto Corsa PP filter (found in assettocorsa/system/cfg/ppfilters)
+   .ini    a community-made PP filter
  An .ini gives the same intent, not exactly the same picture: the two games compute light differently.
  .lua scripts (Pure, Sol) are not read.
  To turn it into a mod: Mods, Create, My image filter.

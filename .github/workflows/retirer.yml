@@ -1,0 +1,20 @@
+# Actions, « Retirer un mod », Run workflow, puis l'identifiant du mod.
+name: Retirer un mod
+on:
+  workflow_dispatch:
+    inputs:
+      mod: {description: "Identifiant du mod, par exemple boucle-des-sapins", required: true, type: string}
+permissions: {contents: write}
+concurrency:
+  group: catalogue
+  queue: max
+jobs:
+  retire:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 -I outils/mod.py retire
+        env: {MOD: "${{ inputs.mod }}"}

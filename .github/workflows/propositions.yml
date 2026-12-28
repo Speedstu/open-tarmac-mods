@@ -1,0 +1,30 @@
+# Une proposition arrive : le zip est controle. Le proprietaire pose l'etiquette « accepté » : le mod part dans le catalogue.
+name: Propositions
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+permissions: {}
+concurrency:
+  group: catalogue
+  queue: max
+jobs:
+  verifie:
+    if: github.event.action != 'labeled' && contains(github.event.issue.labels.*.name, 'proposition')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read, issues: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: python3 -I outils/mod.py verifie
+        env: {JETON: "${{ github.token }}", DEPOT: "${{ github.repository }}", PROPRIO: "${{ github.repository_owner }}", NUMERO: "${{ github.event.issue.number }}"}
+  accepte:
+    if: github.event.action == 'labeled' && github.event.label.name == 'accepté' && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: write, issues: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 -I outils/mod.py accepte
+        env: {JETON: "${{ github.token }}", DEPOT: "${{ github.repository }}", PROPRIO: "${{ github.repository_owner }}", NUMERO: "${{ github.event.issue.number }}"}

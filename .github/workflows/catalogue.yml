@@ -1,0 +1,31 @@
+# Une pull request est relue ; une fois fusionnee, le catalogue se refait tout seul.
+name: Catalogue
+on:
+  pull_request:
+    paths: ["mods/**"]
+  push:
+    branches: [main]
+    paths: ["mods/**"]
+permissions: {}
+concurrency:
+  group: ${{ github.event_name == 'push' && 'catalogue' || github.ref }}
+  queue: max
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: python3 -I outils/mod.py controle
+  refaire:
+    if: github.event_name == 'push'
+    needs: controle
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 -I outils/mod.py catalogue

@@ -1,0 +1,171 @@
+OPEN TARMAC, THE GAME'S LUA
+===========================
+
+A script is a small text file, script.lua, that the game runs while you ride: a gauge, a challenge, a sound,
+some weather, a wilder bike... You do not need to know how to program to get started.
+
+
+1. YOUR FIRST SCRIPT, IN TWO MINUTES
+------------------------------------
+ 1. In the game: Mods, Create, A script. Give it a name. The script already works.
+ 2. Mods, your script, "Open its folder". Open script.lua with a text editor.
+ 3. Go for a ride, change the file, save it: the game reads it again on its own, within a second.
+ 4. A mistake? The game shows it, with the line number. Everything is also in journal-mods.txt,
+    in the Open Tarmac folder.
+
+ Even quicker: drop a .lua file into the Mods folder, the game turns it into a mod by itself.
+ To learn by example: Mods, Create, "Ready-to-try examples". Install one and change it.
+
+
+2. HOW IT WORKS
+---------------
+ You write functions, the game calls them at the right time. Write only the ones you need.
+
+   on_start()                  the script starts
+   on_update(dt)               every frame; dt = seconds since the previous one
+   on_draw()                   every frame, to draw
+   on_key(name)                a key has just been pressed
+   on_gear(gear)               gear change
+   on_crash(kmh)               crash
+   on_wheelie(metres, seconds)    the front wheel has just come down
+   on_lap(number, time)        a lap of a circuit is done
+   on_finish(place, time)      the race is over
+   on_stop()                   the script stops
+
+ The smallest useful script:
+
+   function on_draw()
+     hud.text(math.floor(bike.speed) .. " km/h", 60, 60, 60, "white")
+   end
+
+
+3. EVERYTHING YOU CAN READ
+--------------------------
+ bike.speed            km/h
+ bike.rpm, bike.redline           revs per minute, and the red line
+ bike.gear, bike.gears            gear, number of gears
+ bike.lean             lean angle, in degrees (negative to the left, positive to the right)
+ bike.pitch            pitch, in degrees
+ bike.throttle, bike.brake, bike.rear_brake       0 to 1
+ bike.steer            -1 to 1
+ bike.accel            acceleration, in g
+ bike.x, bike.y, bike.z, bike.heading             position in metres, heading
+ bike.distance         metres from the start of the road
+ bike.side             metres from the middle of the road (positive to the right)
+ bike.odometer         kilometres of this bike
+ bike.wheelie          true when the front wheel is in the air
+ bike.wheelie_distance            metres of the current wheelie
+ bike.on_road, bike.crashed, bike.on_foot, bike.modified      true or false
+ bike.name, bike.id
+
+ world.map, world.length, world.time              road, length in metres, seconds since the start
+ world.hour, world.night                          hour (0 to 24), night (0 to 1)
+ world.rain, world.wet, world.fog, world.clouds
+ world.vehicles(range)      the cars within "range" metres: { ahead, side, speed, length }
+ world.rivals()             the other riders: { ahead, side, speed, lean, bike }
+
+ game.lang ("fr" or "en"), game.mode ("ride", "race" or "time"), game.multiplayer, game.version, game.time
+ mod.id, mod.name, mod.version
+ mod.read("levels.txt")     the text of a file of your mod
+
+
+4. DRAWING
+----------
+ The screen is hud.width by hud.height. (0, 0) is the top left corner. Draw inside on_draw().
+
+   hud.text(text, x, y, size, color, align, font)
+        align: "left", "center", "right"      font: "normal", "bold", "title"
+   hud.rect(x, y, width, height, color)
+   hud.line(x1, y1, x2, y2, thickness, color)
+   hud.circle(x, y, radius, color, thickness)      no thickness: filled
+   hud.image("logo.png", x, y, width, height, opacity)      png, jpg or bmp, 2048 pixels at most
+   hud.message("text")        the game's own banner, for a few seconds
+   hud.hide_game(true)        hides the game's speedometer and information, so you can draw yours
+
+ Colours: "white", "black", "red", "green", "blue", "yellow", "orange", "grey", "cream",
+ or "#RRGGBB", or "#RRGGBBAA" (AA = opacity, 00 to FF).
+
+
+5. SOUNDS
+---------
+   local id = sound.play("horn.wav", volume, pitch, loop)      a .wav file of your mod
+   sound.set(id, volume, pitch)
+   sound.stop(id)
+   sound.beep(frequency, seconds, volume)      no file needed
+
+ To change the engine sound there is no script to write: Mods, Create, An engine sound (chapter 9).
+
+
+6. THE BIKE, THE CAMERA, THE WEATHER
+------------------------------------
+   bike.set{ power = 1.5, grip = 1.2 }
+        power 0.1 to 5, grip 0.2 to 3, brakes 0.2 to 3, weight 0.4 to 2, drag 0.2 to 3; 1 = stock
+   bike.reset()                          back to stock
+   bike.place(metres, side, kmh)         start again elsewhere on the road (free ride)
+   camera.fov(10)                        widens the field of view by 10 degrees
+   world.weather("rain")
+        "route", "clear", "scattered", "overcast", "mist", "fog", "drizzle", "rain", "storm",
+        "after_rain", "dusk", "night"
+   world.weather{ hour = 21.5, clouds = 40, fog = 10, rain = 0, wet = 60, puddles = 30, wind = 20, lightning = 0 }
+
+ Good to know:
+ - On a modified bike, the game's records are not saved.
+ - In multiplayer, the bike, the weather and bike.place do nothing: these functions return false.
+ - When you leave, your weather and your bike go back to what they were.
+
+
+7. KEYS
+-------
+   function on_key(name) ... end         once, when the key goes down
+   key.down("K")                         true while it is held
+   key.pressed("K")                      true for a single frame
+
+ Names: letters "A" to "Z", "0" to "9", "F1" to "F12", "SpaceBar", "Enter", "NumPadZero" to "NumPadNine"...
+ Gamepad (key.down and key.pressed): "PadA", "PadB", "PadX", "PadY", "PadUp", "PadDown", "PadLeft", "PadRight",
+ "PadL1", "PadR1", "PadL3", "PadR3".
+ To find the name of a key:   function on_key(name) log(name) end   then look at journal-mods.txt.
+ The game keeps its own keys: pick a free one, such as B, J, K, L, N, O, T, U or Y.
+
+
+8. SAVE, SPLIT, PUBLISH
+-----------------------
+   save.set("best", 120)            a number, a text, true or false. Kept from one session to the next.
+   save.get("best", 0)              0 = the value when nothing is saved yet
+   log("speed", bike.speed)         writes to journal-mods.txt (print does the same)
+   local tools = require("tools")   reads tools.lua, in your mod
+
+ A script can also come with a bike or a map: put script.lua in that mod's folder and it only runs with it.
+ To share it: Mods, your mod, "Prepare for publishing". The zip is ready in "Open Tarmac/A publier".
+ Your friends drag the zip onto the game window, or drop it into their Mods folder.
+
+
+9. AN ENGINE SOUND
+------------------
+ Mods, Create, An engine sound: the mod already works, with a crossplane four-cylinder sound.
+ On the mod's page, "For the bike" picks the bike. To use your own sound, write this in son.json:
+
+   { "moto": "suzaku",
+     "boucles": [
+       { "fichier": "idle.wav", "regime": 1400,  "gaz": false },
+       { "fichier": "low.wav",  "regime": 4000,  "gaz": true  },
+       { "fichier": "high.wav", "regime": 11000, "gaz": true  } ],
+     "petarades": 1.0 }
+
+ Each .wav is an engine at constant revs, looping without a click. Give its exact revs ("regime"). Three to ten
+ are enough, "gaz" says whether the throttle is open. The game blends them and changes the pitch.
+ "moto": "toutes" (all), or dusanti, baywerk, karasu, suzaku, kettner, savane, kage, halden, or mod_ followed by the
+ id of a modded bike. Also available: "hurle" (howl), "souffle" (intake), "compresseur" (supercharger),
+ "empreinte", "petarades" (pops), "regime_max" (rev limit).
+ Only use sounds you have the right to use: your own, or royalty-free ones.
+
+
+10. WHAT A SCRIPT CANNOT DO
+---------------------------
+ A script is locked inside the game: no files of your computer, no internet, no programs.
+ This is on purpose, so you can install other people's mods without risk.
+ It also has a time and memory limit (32 MB). If it goes too far, the game stops it and tells you.
+ Tips: do not read a file every frame, and call world.vehicles only a few times per second.
+
+ Scripts are written in Lua 5.4. The basics of the language: https://www.lua.org/pil/
+ A text with a number: string.format("%d km/h", bike.speed) rounds, "%.1f" keeps one decimal.
+ math, string, table, utf8 and coroutine are there. io, os, debug and load are not.

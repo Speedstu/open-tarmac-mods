@@ -1,67 +1,18 @@
 OPEN TARMAC, FABRIQUER UN MOD
 =============================
 
-Un mod est un dossier : des fichiers texte, des images et des modèles 3D. Jamais de programme.
+Un mod est un dossier : des fichiers texte, des images, des sons et des modèles 3D, et des scripts Lua si tu veux.
 Il se range dans « Documents/Open Tarmac/Mods » (dans le jeu : Mods, Ouvrir le dossier des mods).
 
-1. Dans le jeu : Mods, Créer. Choisis une moto, une carte, un look ou une tenue, et donne un nom.
+1. Dans le jeu : Mods, Créer. Choisis une moto, un look, une tenue, un script ou un son, et donne un nom.
    Le jeu fabrique un dossier qui marche déjà. Tu n’as plus qu’à le modifier.
 2. Change les fichiers, puis Mods, « Relire le dossier ». S’il y a un problème, le jeu le dit en une phrase.
-3. Quand il te plaît : Mods, ton mod, « Préparer pour publier ». Le zip est dans « Open Tarmac/A publier ».
+3. Quand il te plaît : Mods, ton mod, « Proposer au catalogue ». Le jeu fait le zip et ouvre la page où le glisser
+   (il faut un compte GitHub, gratuit). Une fois accepté, il est dans le catalogue de tout le monde.
+   « Préparer pour publier » fait seulement le zip, dans « Open Tarmac/A publier ».
 4. Tes amis glissent le zip sur la fenêtre du jeu, et c’est installé.
 
 Ajoute « apercu.jpg » (1920 x 1080) au dossier : c’est l’image du menu et du catalogue.
-Pour une carte, roule dessus, mets en pause au bel endroit et choisis « En faire l’image de la carte ».
-
-
-UNE CARTE (carte.json)
-======================
-
-Tu donnes le tracé, le jeu fait tout le reste : la route, le relief, les forêts, l’herbe, les fossés,
-les glissières, les balises, le GPS, le sol sous les roues, la circulation et les courses.
-
-LE TRACÉ, au choix
- Une vraie balade : pose un fichier .gpx dans le dossier et écris
-   "trace": { "fichier": "ma-balade.gpx" }
- Ou des points, en mètres : [vers l’est, vers le nord], ou [est, nord, altitude], ou [est, nord, altitude, largeur]
-   "trace": { "boucle": true, "points": [ [0,0], [200,40], [380,160], ... ] }
- Avec des points en degrés, [longitude, latitude, altitude], ajoute "coordonnees": "gps".
- "boucle": true referme la route. Sinon, elle a un demi-tour à chaque bout et se roule sans fin.
- "lissage": 0 à 40, en mètres. À monter si un .gpx tremble.
- De 250 mètres à 25 kilomètres.
-
-LA ROUTE
- "genre": "route" ou "piste" (un circuit : vibreurs, graviers, pneus, chrono au tour, pas de voitures)
- "largeur": 5,2 à 8,4 mètres pour une route, 8 à 18 pour un circuit (le point remplace la virgule : 6.2)
- "circulation": true ou false
- "glissieres": "auto" (là où il y a du vide), "partout" ou "jamais"
- "balises": true ou false
- "lieux": [ ["Le hameau", 0], ["Le col", 3200] ]      nom, puis mètres depuis le départ (16 au plus)
-
-LE PAYSAGE
- "paysage": "vosges", "campagne", "midi", "lande" ou "alpes"
- "foret", "resineux": 0 à 100. "arbres", "rochers": 0 à 200. "herbe": 0 à 150.
- "relief": {
-   "hauteur": 130      mètres entre les creux et les bosses
-   "etendue": 1000     taille d’une colline, en mètres
-   "horizon": 380      hauteur des montagnes au loin
-   "altitude": 640     si le tracé ne la donne pas
-   "graine": 3         change le hasard
-   "eau": 612          altitude d’un lac ou de la mer
-   "image": { "fichier": "relief.png", "largeur": 6000, "bas": 200, "haut": 900, "centre": [0,0] }
- }                     une image grise, noir en bas et blanc en haut (16 bits conseillé), pour un vrai terrain
- "clairieres": [ { "m": 95, "cote": 0, "rayon": 120 } ]      pas de forêt ici
-
-LES OBJETS
- "objets": [ { "modele": "@maison1", "m": 60, "cote": 14, "cap": 90 } ]
-   "m" et "cote" : mètres depuis le départ, puis mètres à droite de la route (à gauche si c’est négatif)
-   ou "est" et "nord" : mètres depuis le point [0,0]
-   "cap" : tourne l’objet, en degrés. "echelle" : 1 par défaut. "hauteur" : le monte ou l’enfonce.
-   "solide": false pour passer au travers.
- Du jeu : @maison1 à @maison5, @ferme, @grange, @garage, @auberge, @cottage, @hutte, @abri,
-   @muret1 à @muret4, @mouton1 à @mouton6, @tribune1 à @tribune3, @pneus1 à @pneus3,
-   @poste, @pylone, @panneau1 à @panneau18, @neige, @chevron
- À toi : "modele": "chateau.glb", ou "village.glb#Eglise" pour un seul objet du fichier.
 
 
 UNE MOTO (moto.json et modele.glb)
@@ -107,14 +58,22 @@ Fais-les au garage, puis Mods, Créer, Look ou Tenue : ta moto ou ton pilote du 
 avec ses images.
 
 
-UNE PISTE ASSETTO CORSA
-=======================
+CARTES PERSO
+============
 
-Tu as une piste faite par la communauté pour Assetto Corsa ? Mods, Pistes Assetto Corsa, ou glisse son dossier
-(ou son zip) sur la fenêtre du jeu. Le jeu lit la route, le décor, les bordures, les murs et chaque tracé.
- Tu peux garder les arbres et le bitume de la piste, ou mettre les nôtres (page du mod).
- Les pistes officielles, les voitures et les fichiers protégés sont refusés.
- Une piste importée reste sur ton PC : seul son auteur a le droit de la publier.
+Le jeu lit les pistes de la communauté au format .kn5 : glisse le zip sur la fenêtre, c’est tout.
+Le tutoriel complet est sur le Discord : https://discord.gg/DC2KnaKY2
+
+
+UN SCRIPT LUA, UN SON DE MOTEUR
+===============================
+
+Mods, Créer, Un script : un fichier script.lua à ouvrir avec un éditeur de texte. Il dessine à l’écran, joue des sons,
+compte tes wheelies, change la météo ou les réglages de la moto. Le jeu le relit dès que tu l’enregistres.
+Mods, Créer, Un son de moteur : tes fichiers .wav, régime par régime, sur la moto que tu veux.
+Tout est expliqué dans TUTO-LUA.txt (Mods, Créer, « Apprendre le Lua du jeu »), et huit exemples s’installent d’un clic
+(Mods, Créer, « Exemples prêts à essayer »).
+Le Lua est le seul langage des mods. Un script reste enfermé dans le jeu : ni tes fichiers, ni Internet.
 
 
 UN FILTRE D’IMAGE
@@ -124,7 +83,7 @@ Réglages, Image, Filtre d’image (ou depuis la pause, en pleine route). Tu rè
  Le jeu lit aussi, glissés sur la fenêtre ou posés dans Open Tarmac/Filtres :
    .cube   une table de couleurs (Resolve, Lightroom, Photoshop...)
    .png    une bande de couleurs, 256 x 16 ou 1024 x 32
-   .ini    un PP filter d’Assetto Corsa (il est dans assettocorsa/system/cfg/ppfilters)
+   .ini    un PP filter fait par la communauté
  Un .ini donne la même intention, pas exactement la même image : les deux jeux ne calculent pas la lumière pareil.
  Les scripts .lua (Pure, Sol) ne sont pas lus.
  Pour en faire un mod : Mods, Créer, Mon filtre d’image.

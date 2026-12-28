@@ -1,0 +1,38 @@
+name: Proposer un mod / Submit a mod
+description: Glisse le zip fait par le jeu. Il paraît dans le catalogue une fois accepté. / Drop the zip made by the game.
+title: "[Mod] "
+labels: ["proposition"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Dans le jeu :** Mods, ton mod, « Proposer au catalogue » (ou « Préparer pour publier »). Le zip est dans `Open Tarmac/A publier`.
+        **In the game:** Mods, your mod, "Submit to the catalogue". The zip is in `Open Tarmac/A publier`.
+  - type: textarea
+    id: zip
+    attributes:
+      label: Le zip / The zip
+      description: Glisse le .zip ici et attends la fin de l’envoi (25 Mo au plus). / Drop the .zip here and wait for the upload (25 MB max).
+    validations:
+      required: true
+  - type: textarea
+    id: images
+    attributes:
+      label: Images
+      description: Une ou deux captures du mod dans le jeu. / One or two screenshots of the mod in the game.
+  - type: textarea
+    id: mot
+    attributes:
+      label: Un mot sur le mod / About the mod
+      description: Ce qu’il fait, d’où viennent les modèles, les sons et les images. / What it does, where models, sounds and pictures come from.
+    validations:
+      required: true
+  - type: checkboxes
+    id: droits
+    attributes:
+      label: Les règles / Rules
+      options:
+        - label: C’est moi qui l’ai fait, ou j’ai le droit de le partager. / I made it, or I have the right to share it.
+          required: true
+        - label: Pas de vraie marque ni de vrai logo sans accord, rien de repris d’un autre jeu. / No real brands or logos without permission, nothing taken from another game.
+          required: true
