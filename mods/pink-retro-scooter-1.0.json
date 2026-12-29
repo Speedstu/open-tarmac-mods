@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "id": "pink-retro-scooter",
+ "nom": "Vespa",
+ "auteur": "Kuzan",
+ "version": "1.0",
+ "type": "moto",
+ "description": "Vespa vintage rose retro avec selle en cuir marron, compteur rond chrome et vrais retros. Son moteur Vespa 2T authentique, boite 4 rapports et conduite realiste. Touches : [T] Compteur rond Vespa (mode masque), [H] Klaxon, [K] Son ON/OFF.",
+ "site": "",
+ "fichier": "pink-retro-scooter-1.0.zip",
+ "octets": 4888158,
+ "sha256": "5f671ea2f92b09fec59cd4b08e7925f88ef0e4e779ea974c4c491ce013e4684b",
+ "date": "2026-12-29",
+ "propose_par": "KuzanUHQ",
+ "vignette": "pink-retro-scooter-1.0.jpg"
+}
