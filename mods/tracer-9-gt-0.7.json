@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "id": "tracer-9-gt",
+ "nom": "Tracer 9 GT",
+ "auteur": "shaed",
+ "version": "0.7",
+ "type": "moto",
+ "description": "Sport-tourisme trois cylindres, 119 ch, avec valises. Au garage, Pièces : « Support de plaque » monte ou retire les valises.",
+ "site": "",
+ "fichier": "tracer-9-gt-0.7.zip",
+ "octets": 14520919,
+ "sha256": "bb6a218cf2c2b320225a795730cde69387372cbf1b8da9512e9634739451d10c",
+ "date": "2026-12-29",
+ "propose_par": "shaed-oss34"
+}
