@@ -65,6 +65,22 @@
   },
   {
    "format": 1,
+   "id": "svzt-enduro-450",
+   "nom": "Enduro 450 svzt",
+   "auteur": "svzt",
+   "version": "1.0",
+   "type": "moto",
+   "description": "Enduro, Monocylindre, 450 cm³. Modèle 3D : voir CREDITS.txt.",
+   "site": "",
+   "fichier": "mods/svzt-enduro-450-1.0.zip",
+   "octets": 4424941,
+   "sha256": "a22bcc6faffadfae64d8a948b1fb237079dbb4f3ac87dfaaf9154c76c9117078",
+   "date": "2026-12-29",
+   "propose_par": "SVZT",
+   "vignette": "mods/svzt-enduro-450-1.0.jpg"
+  },
+  {
+   "format": 1,
    "id": "svzt-son-cross",
    "nom": "Son Cross 450 svzt",
    "auteur": "svzt",
