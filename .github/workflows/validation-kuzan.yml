@@ -1,0 +1,27 @@
+# Validation deleguee : uniquement le compte GitHub de Kuzan, sans droits d'ecriture au depot.
+name: Validation des mods par Kuzan
+on:
+  issue_comment:
+    types: [created]
+permissions: {}
+concurrency:
+  group: catalogue
+  queue: max
+jobs:
+  accepte:
+    if: >-
+      github.repository == 'Speedstu/open-tarmac-mods' &&
+      github.event.sender.id == 284290345 &&
+      github.event.comment.user.id == 284290345 &&
+      github.event.comment.body == '/accept' &&
+      !github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'proposition')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: write, issues: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 -I outils/mod.py accepte
+        env: {JETON: "${{ github.token }}", DEPOT: "${{ github.repository }}", PROPRIO: "${{ github.repository_owner }}", NUMERO: "${{ github.event.issue.number }}"}
