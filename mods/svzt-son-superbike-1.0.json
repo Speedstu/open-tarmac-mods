@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "id": "svzt-son-superbike",
+ "nom": "Son Superbike 1000 svzt",
+ "auteur": "svzt",
+ "version": "1.0",
+ "type": "son",
+ "description": "Le vrai son d’un quatre cylindres 1000 avec un échappement libre. Enregistrement de Joe.L85 (CC0), Freesound.",
+ "site": "",
+ "fichier": "svzt-son-superbike-1.0.zip",
+ "octets": 2139989,
+ "sha256": "b441f25d236f67d55db92dcff917c52aee36c12512377421136b4b0e76e7241d",
+ "date": "2026-12-29",
+ "propose_par": "SVZT",
+ "vignette": "svzt-son-superbike-1.0.jpg"
+}
