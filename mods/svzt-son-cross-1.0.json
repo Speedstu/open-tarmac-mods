@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "id": "svzt-son-cross",
+ "nom": "Son Cross 450 svzt",
+ "auteur": "svzt",
+ "version": "1.0",
+ "type": "son",
+ "description": "Le vrai son d’un monocylindre 450. Enregistrements de madmini (CC BY 4.0) et kyles (CC0), Freesound.",
+ "site": "",
+ "fichier": "svzt-son-cross-1.0.zip",
+ "octets": 847615,
+ "sha256": "a0e0a09ed8365e7282c4ad2939f3c2c5f570b188b4219c1eec2a3af6b001c1fe",
+ "date": "2026-12-29",
+ "propose_par": "SVZT",
+ "vignette": "svzt-son-cross-1.0.jpg"
+}
