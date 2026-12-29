@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "id": "svzt-superbike-1000",
+ "nom": "Superbike 1000 svzt",
+ "auteur": "svzt",
+ "version": "1.0",
+ "type": "moto",
+ "description": "Superbike, 4 cylindres en ligne, 999 cm³. Modèle 3D : voir CREDITS.txt.",
+ "site": "",
+ "fichier": "svzt-superbike-1000-1.0.zip",
+ "octets": 6774074,
+ "sha256": "36c351337e039f160d239049167cdea7eb3877f4a729dbaf31c409f6b61acdc4",
+ "date": "2026-12-29",
+ "propose_par": "SVZT",
+ "vignette": "svzt-superbike-1000-1.0.jpg"
+}
