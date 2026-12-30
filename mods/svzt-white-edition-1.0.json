@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "id": "svzt-white-edition",
+ "nom": "White Edition svzt",
+ "auteur": "svzt",
+ "version": "1.0",
+ "type": "moto",
+ "description": "Cruiser blanc, noir et rouge, V-twin à 45° de 1 690 cm³, 74 ch. Modèle 3D fait par svzt.",
+ "site": "",
+ "fichier": "svzt-white-edition-1.0.zip",
+ "octets": 9513948,
+ "sha256": "72830c14e173ce5f34d5730051c33d4f0cde7bc17b0bd822d4a89df6d75c756e",
+ "date": "2026-12-30",
+ "propose_par": "SVZT",
+ "vignette": "svzt-white-edition-1.0.jpg"
+}
