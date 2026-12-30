@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "id": "r1_2o22",
+ "nom": "R1 2022",
+ "auteur": "RRI",
+ "version": "1.0",
+ "type": "moto",
+ "description": "Yamaha R1 2022 : 4 cylindres crossplane 998 cm³, 200 ch, 201 kg. Usage personnel, ne pas publier.",
+ "site": "",
+ "fichier": "r1_2o22-1.0.zip",
+ "octets": 13135292,
+ "sha256": "cbbd9e57892ea3b6ace40a24d54436ec1efa9537f6e658ff175643f8a032bc8f",
+ "date": "2026-12-30",
+ "propose_par": "rri999",
+ "vignette": "r1_2o22-1.0.jpg"
+}
