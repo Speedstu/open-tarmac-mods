@@ -34,6 +34,22 @@
   },
   {
    "format": 1,
+   "id": "h2r",
+   "nom": "H2R",
+   "auteur": "",
+   "version": "1.0",
+   "type": "moto",
+   "description": "",
+   "site": "",
+   "fichier": "mods/h2r-1.0.zip",
+   "octets": 4884499,
+   "sha256": "5a576c74446c026363ad46234bc5943b8b5d7fffc74029a6af5e8dc2917082c9",
+   "date": "2026-12-30",
+   "propose_par": "ecobotowner",
+   "vignette": "mods/h2r-1.0.jpg"
+  },
+  {
+   "format": 1,
    "id": "honda-crf-450",
    "nom": "Honda CRF 450",
    "auteur": "Jacobdesigns",
