@@ -128,22 +128,6 @@
   },
   {
    "format": 1,
-   "id": "svzt-blue-edition",
-   "nom": "Blue Edition svzt",
-   "auteur": "svzt",
-   "version": "1.0",
-   "type": "moto",
-   "description": "Custom bleu miroir et cuivre, V-twin à 45° de 1 801 cm³, 93 ch. Modèle 3D fait par svzt.",
-   "site": "",
-   "fichier": "mods/svzt-blue-edition-1.0.zip",
-   "octets": 7927694,
-   "sha256": "89e51dc2cf1f8784d9021a25ef5255d4927ac0beda42b6aa45268a4b50a9a1cf",
-   "date": "2026-12-29",
-   "propose_par": "SVZT",
-   "vignette": "mods/svzt-blue-edition-1.0.jpg"
-  },
-  {
-   "format": 1,
    "id": "svzt-blue-edition-son",
    "nom": "Blue Edition svzt - Son",
    "auteur": "svzt",
@@ -237,22 +221,6 @@
    "date": "2026-12-29",
    "propose_par": "SVZT",
    "vignette": "mods/svzt-son-superbike-1.0.jpg"
-  },
-  {
-   "format": 1,
-   "id": "svzt-superbike-1000",
-   "nom": "Superbike 1000 svzt",
-   "auteur": "svzt",
-   "version": "1.0",
-   "type": "moto",
-   "description": "Superbike, 4 cylindres en ligne, 999 cm³. Modèle 3D : voir CREDITS.txt.",
-   "site": "",
-   "fichier": "mods/svzt-superbike-1000-1.0.zip",
-   "octets": 6774074,
-   "sha256": "36c351337e039f160d239049167cdea7eb3877f4a729dbaf31c409f6b61acdc4",
-   "date": "2026-12-29",
-   "propose_par": "SVZT",
-   "vignette": "mods/svzt-superbike-1000-1.0.jpg"
   },
   {
    "format": 1,
