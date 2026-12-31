@@ -66,6 +66,21 @@
   },
   {
    "format": 1,
+   "id": "real-crash",
+   "nom": "Real Crash (Alpha)",
+   "auteur": "can",
+   "version": "0.9.2",
+   "type": "script",
+   "description": "ALPHA, updates will follow. Replaces the black screen with a real crash: the bike tumbles and slides, the rider falls with working joints and hits the road, walls, guardrails and trees. Works in solo free ride. Press U to skip. If it runs badly, set Physics detail to Light. Bugs or ideas: https://discord.gg/Yz7DK6a5bB",
+   "site": "https://discord.gg/Yz7DK6a5bB",
+   "fichier": "mods/real-crash-0.9.2.zip",
+   "octets": 86918418,
+   "sha256": "c423c9784855989d8a63082f7f72874f5bea7445daec87660025b0d082d85bd3",
+   "date": "2026-12-31",
+   "vignette": "mods/real-crash-0.9.2.jpg"
+  },
+  {
+   "format": 1,
    "id": "tracer-9-gt",
    "nom": "Tracer 9 GT",
    "auteur": "shaed",
